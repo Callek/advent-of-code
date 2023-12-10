@@ -59,6 +59,7 @@ aoc-2022-4 = "py_aoc.y2022.day4:main"
 aoc-2022-5 = "py_aoc.y2022.day5:main"
 # 2023
 aoc-2023-1 = "py_aoc.y2023.day1:main"
+aoc-2023-2 = "py_aoc.y2023.day2:main"
 
 [tool.poetry.dependencies]
 python = "^3.11"
