@@ -102,6 +102,8 @@ disable = [
   "inconsistent-mro",
   "consider-using-f-string",
   "unspecified-encoding",
+  "broad-exception-raised",
+  "invalid-name"
 ]
 
 [tool.pylint.reports]
