@@ -61,7 +61,7 @@ def find_neighbor_values(
 def find_low_points(heightmap: Dict[Tuple[int, int], int]) -> List[Tuple[int, int]]:
     """Low Points"""
     low_points = []
-    for (x, y) in heightmap:
+    for x, y in heightmap:
         if heightmap[(x, y)] < min(find_neighbor_values(heightmap, x, y)):
             low_points.append((x, y))
     return low_points
