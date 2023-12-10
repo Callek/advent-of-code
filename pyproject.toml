@@ -67,10 +67,6 @@ black = "^23"
 mypy = "^1"
 pytest = "^7.2.0"
 tox = "^4"
-# Wrapt needed for pylint, via astroid
-# for some reason poetry isn't installing
-# it otherwise, not digging in right now
-wrapt = ">=1.14,<2"
 
 [build-system]
 requires = ["poetry-core>=1.1.0"]
