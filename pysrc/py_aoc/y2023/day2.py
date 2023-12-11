@@ -17,6 +17,10 @@ class CubeSet:
     red: int = 0
     blue: int = 0
 
+    def power(self) -> int:
+        """Calculate the power for this cubeset"""
+        return self.green * self.red * self.blue
+
     def __le__(self, other: object) -> bool:
         if not isinstance(other, CubeSet):
             return False
@@ -33,6 +37,14 @@ class GameData:
 
     number: int
     sets: list[CubeSet]
+
+    def min_cubset(self) -> CubeSet:
+        """Calculate the min necessary cubeset for this game"""
+        return CubeSet(
+            green=max(cs.green for cs in self.sets),
+            red=max(cs.red for cs in self.sets),
+            blue=max(cs.blue for cs in self.sets),
+        )
 
 
 def parse_list(data: str) -> list[str]:
@@ -82,12 +94,13 @@ def part1(games: list[GameData]) -> int:
     return sum(g_ok.number for g_ok in games_ok)
 
 
-# def part2(data: list[str]) -> int:
-#     """Part 2
-#
-#     Sum all digits
-#     """
-#     return sum(find_numbers(data, use_extended=True))
+def part2(games: list[GameData]) -> int:
+    """Part 2
+
+    Sum the Power of all minumum necessary cubesets
+    """
+    all_min_cubsets = [g.min_cubset() for g in games]
+    return sum(cs.power() for cs in all_min_cubsets)
 
 
 def main() -> None:
@@ -97,4 +110,4 @@ def main() -> None:
     data = parse_list(raw_data)
     games = parse_games(data)
     print(f"{__doc__} - Part 1: {part1(games)}")
-    # print(f"{__doc__} - Part 2: {part2(data)}")
+    print(f"{__doc__} - Part 2: {part2(games)}")

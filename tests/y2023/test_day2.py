@@ -69,6 +69,26 @@ def test_part1() -> None:
     assert 8 == day2.part1(games)
 
 
+def test_part2() -> None:
+    """Testing part 2"""
+    data = day2.parse_list(EXAMPLE_DATA)
+    games = day2.parse_games(data)
+    min_cubsets = [g.min_cubset() for g in games]
+    expected_min_cubesets = [
+        day2.CubeSet(red=4, green=2, blue=6),
+        day2.CubeSet(red=1, green=3, blue=4),
+        day2.CubeSet(red=20, green=13, blue=6),
+        day2.CubeSet(red=14, green=3, blue=15),
+        day2.CubeSet(red=6, green=3, blue=2),
+    ]
+    assert min_cubsets == expected_min_cubesets
+    expected_power_cubsets = [48, 12, 1560, 630, 36]
+    assert expected_power_cubsets == [cs.power() for cs in expected_min_cubesets]
+
+    # Test part 2 fully
+    assert 2286 == day2.part2(games)
+
+
 # def test_part2() -> None:
 #     """Testing Day 1 - Part 2 Example"""
 #     data = day1.parse_list(EXAMPLE_DATA_2)
